@@ -47,6 +47,18 @@ export function ScheduleHoursForm({ initialHours }: { initialHours: HoursEntry[]
   const update = (i: number, patch: Partial<DayState>) =>
     setDays((prev) => prev.map((d, idx) => (idx === i ? { ...d, ...patch } : d)))
 
+  const applyWeekdays = () => {
+    setDays((prev) =>
+      prev.map((d, i) =>
+        i >= 1 && i <= 5 ? { enabled: true, opens: '09:00', closes: '17:00' } : { ...d, enabled: false },
+      ),
+    )
+  }
+
+  const applyEveryday = () => {
+    setDays((prev) => prev.map((d) => ({ ...d, enabled: true, opens: d.opens || '09:00', closes: d.closes || '17:00' })))
+  }
+
   const handleSave = () => {
     setError(null)
     setSuccess(false)
@@ -68,52 +80,87 @@ export function ScheduleHoursForm({ initialHours }: { initialHours: HoursEntry[]
 
   return (
     <div>
-      <div className="space-y-2">
-        {DAYS.map((dayName, i) => (
-          <div key={i} className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <label className="flex items-center gap-2 w-32">
-              <input
-                type="checkbox"
-                checked={days[i].enabled}
-                onChange={(e) => update(i, { enabled: e.target.checked })}
-                className="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
-              />
-              <span className="text-sm text-gray-700">{dayName}</span>
-            </label>
-
-            {days[i].enabled ? (
-              <div className="flex items-center gap-2">
-                <input
-                  type="time"
-                  value={days[i].opens}
-                  onChange={(e) => update(i, { opens: e.target.value })}
-                  className="rounded-lg border border-gray-300 bg-white px-2 py-1 text-sm text-gray-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
-                />
-                <span className="text-gray-400 text-sm">to</span>
-                <input
-                  type="time"
-                  value={days[i].closes}
-                  onChange={(e) => update(i, { closes: e.target.value })}
-                  className="rounded-lg border border-gray-300 bg-white px-2 py-1 text-sm text-gray-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
-                />
-              </div>
-            ) : (
-              <span className="text-sm text-gray-400">Closed</span>
-            )}
-          </div>
-        ))}
+      <div className="mb-4 flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={applyWeekdays}
+          className="rounded-full bg-[#f7f8fa] px-3 py-1.5 text-xs font-semibold text-[#4a4e57] ring-1 ring-[#e8eaee] transition-colors hover:bg-white hover:text-[#0a0a0a]"
+        >
+          Weekdays 9–5
+        </button>
+        <button
+          type="button"
+          onClick={applyEveryday}
+          className="rounded-full bg-[#f7f8fa] px-3 py-1.5 text-xs font-semibold text-[#4a4e57] ring-1 ring-[#e8eaee] transition-colors hover:bg-white hover:text-[#0a0a0a]"
+        >
+          Open every day
+        </button>
       </div>
 
-      <div className="mt-4 flex items-center gap-3">
+      <ul className="space-y-2">
+        {DAYS.map((dayName, i) => {
+          const open = days[i].enabled
+          return (
+            <li
+              key={dayName}
+              className={`rounded-2xl px-3.5 py-3 transition-colors ${
+                open ? 'bg-[#f7f8fa]' : 'bg-white ring-1 ring-[#eef0f3]'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <label className="flex min-w-0 items-center gap-2.5">
+                  <input
+                    type="checkbox"
+                    checked={open}
+                    onChange={(e) => update(i, { enabled: e.target.checked })}
+                    className="h-4 w-4 rounded border-gray-300 text-[#1e3a8a] focus:ring-[#1e3a8a]"
+                  />
+                  <span className={`text-sm font-medium ${open ? 'text-[#0a0a0a]' : 'text-[#7d818b]'}`}>
+                    {dayName}
+                  </span>
+                </label>
+                {!open ? (
+                  <span className="rounded-full bg-[#f0f2f5] px-2.5 py-1 text-xs font-medium text-[#7d818b]">
+                    Closed
+                  </span>
+                ) : null}
+              </div>
+
+              {open ? (
+                <div className="mt-3 flex items-center gap-2 pl-7">
+                  <input
+                    type="time"
+                    value={days[i].opens}
+                    onChange={(e) => update(i, { opens: e.target.value })}
+                    aria-label={`${dayName} opens`}
+                    className="min-w-0 flex-1 rounded-xl border border-[#e2e5eb] bg-white px-3 py-2 text-sm tabular-nums text-[#0a0a0a] focus:border-[#1e3a8a] focus:outline-none focus:ring-1 focus:ring-[#1e3a8a]"
+                  />
+                  <span className="shrink-0 text-xs font-medium text-[#7d818b]">to</span>
+                  <input
+                    type="time"
+                    value={days[i].closes}
+                    onChange={(e) => update(i, { closes: e.target.value })}
+                    aria-label={`${dayName} closes`}
+                    className="min-w-0 flex-1 rounded-xl border border-[#e2e5eb] bg-white px-3 py-2 text-sm tabular-nums text-[#0a0a0a] focus:border-[#1e3a8a] focus:outline-none focus:ring-1 focus:ring-[#1e3a8a]"
+                  />
+                </div>
+              ) : null}
+            </li>
+          )
+        })}
+      </ul>
+
+      <div className="mt-5 flex flex-wrap items-center gap-3">
         <button
+          type="button"
           onClick={handleSave}
           disabled={isPending}
           className="inline-flex h-10 items-center rounded-full bg-[#1e3a8a] px-4 text-sm font-semibold text-white disabled:opacity-60"
         >
           {isPending ? 'Saving…' : 'Save hours'}
         </button>
-        {error && <p className="text-sm text-red-600">{error}</p>}
-        {success && <p className="text-sm text-green-600">Saved!</p>}
+        {error ? <p className="text-sm text-red-600">{error}</p> : null}
+        {success ? <p className="text-sm font-medium text-emerald-700">Hours saved</p> : null}
       </div>
     </div>
   )

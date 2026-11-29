@@ -33,27 +33,27 @@ export async function HoursPanel() {
 
   return (
     <div className="grid items-start gap-4 lg:grid-cols-2">
-      <div className="min-w-0 rounded-[20px] bg-white p-5 sm:p-6">
+      <section className="min-w-0 rounded-[20px] bg-white p-5 sm:p-6">
         <h2 className="text-base font-semibold text-[#0a0a0a]">Business hours</h2>
         <p className="mt-1 text-sm leading-6 text-[#4a4e57]">
           {hours.length === 0
-            ? 'You haven’t set opening hours yet. Tick the days you’re open and save — customers can only book inside these times.'
-            : 'Set the days and times your business is open for bookings.'}
+            ? 'Tick the days you’re open and save. Customers can only book inside these times.'
+            : 'Customers can only book inside the hours you set here.'}
         </p>
         <div className="mt-5">
           <ScheduleHoursForm initialHours={hours} />
         </div>
-      </div>
+      </section>
 
-      <div className="min-w-0 rounded-[20px] bg-white p-5 sm:p-6">
-        <h2 className="text-base font-semibold text-[#0a0a0a]">Blackout dates</h2>
+      <section className="min-w-0 rounded-[20px] bg-white p-5 sm:p-6">
+        <h2 className="text-base font-semibold text-[#0a0a0a]">Closed dates</h2>
         <p className="mt-1 text-sm leading-6 text-[#4a4e57]">
-          Block specific dates when no bookings should be accepted (holidays, closures, etc.).
+          Block holidays or one-off closures so nothing gets booked that day.
         </p>
         <div className="mt-5">
           <BlackoutDatesForm initialBlackouts={blackouts} />
         </div>
-      </div>
+      </section>
     </div>
   )
 }

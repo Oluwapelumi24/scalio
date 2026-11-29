@@ -22,7 +22,7 @@ export default async function StorefrontPage({
   const copy = {
     page: {
       title: 'Business page',
-      body: 'What customers see when they find you — name, area, and photos.',
+      body: 'What customers see when they find you: name, area, and photos.',
     },
     services: {
       title: 'Services',
@@ -34,7 +34,7 @@ export default async function StorefrontPage({
     },
     hours: {
       title: 'Hours',
-      body: 'When you’re open, and days you’ve blocked off.',
+      body: 'When you’re open, and any dates you’ve closed.',
     },
   }[tab]
 

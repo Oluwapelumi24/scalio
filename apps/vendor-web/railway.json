@@ -2,14 +2,7 @@
   "$schema": "https://railway.com/railway.schema.json",
   "build": {
     "builder": "RAILPACK",
-    "buildCommand": "NODE_OPTIONS='--max-old-space-size=4096' npm run build --workspace=@veno/shared-types && NODE_OPTIONS='--max-old-space-size=4096' npm run build --workspace=apps/vendor-web",
-    "watchPatterns": [
-      "/apps/vendor-web/**",
-      "/packages/**",
-      "/package.json",
-      "/package-lock.json",
-      "/apps/vendor-web/railway.json"
-    ]
+    "buildCommand": "NODE_OPTIONS='--max-old-space-size=4096' npm run build --workspace=@veno/shared-types && NODE_OPTIONS='--max-old-space-size=4096' npm run build --workspace=apps/vendor-web"
   },
   "deploy": {
     "startCommand": "sh -c 'cd apps/vendor-web && npm run start'",

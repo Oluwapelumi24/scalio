@@ -34,13 +34,25 @@ function DeleteBtn({ id, noun }: { id: string; noun: string }) {
             })
           })()
         }}
-        className="text-xs text-gray-400 transition-colors hover:text-red-500 disabled:opacity-40"
+        className="rounded-full px-2 py-1 text-xs font-medium text-[#7d818b] transition-colors hover:bg-white hover:text-red-600 disabled:opacity-40"
       >
         {pending ? 'Removing…' : 'Remove'}
       </button>
       {error ? <span className="mt-1 max-w-40 text-right text-xs text-red-600">{error}</span> : null}
       {dialog}
     </span>
+  )
+}
+
+function MetaBits({ item }: { item: ServiceItem }) {
+  const bits: string[] = []
+  if (item.durationMinutes > 0) bits.push(`${item.durationMinutes} min`)
+  if (item.priceKobo > 0) bits.push(formatPrice(item.priceKobo))
+  if (bits.length === 0) return null
+  return (
+    <p className="mt-1 text-sm tabular-nums text-[#4a4e57] sm:mt-0">
+      {bits.join(' · ')}
+    </p>
   )
 }
 
@@ -65,24 +77,43 @@ export function ItemList({
   }
 
   return (
-    <div className="divide-y divide-[#eef0f3] overflow-hidden rounded-2xl bg-[#f7f8fa]">
+    <ul className="divide-y divide-[#eef0f3] overflow-hidden rounded-2xl bg-[#f7f8fa]">
       {items.map((item) => (
-        <div key={item.id} className="flex items-center gap-4 px-4 py-3.5">
-          <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-gray-900">{item.name}</p>
-            {item.priceKobo > 0 && (
-              <p className="text-xs text-gray-400 mt-0.5">{fmtPayment(item.paymentMode, item.depositPercent)}</p>
-            )}
+        <li key={item.id} className="px-4 py-3.5">
+          {/* Mobile: stacked. Desktop: name left, meta + remove right. */}
+          <div className="flex items-start gap-3 sm:items-center">
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-medium leading-snug text-[#0a0a0a] break-words">
+                {item.name}
+              </p>
+              {item.priceKobo > 0 || item.paymentMode ? (
+                <p className="mt-0.5 text-xs text-[#7d818b]">
+                  {fmtPayment(item.paymentMode, item.depositPercent)}
+                </p>
+              ) : null}
+              <div className="sm:hidden">
+                <MetaBits item={item} />
+              </div>
+            </div>
+
+            <div className="hidden shrink-0 items-center gap-4 sm:flex">
+              {item.durationMinutes > 0 ? (
+                <span className="text-sm tabular-nums text-[#4a4e57]">{item.durationMinutes} min</span>
+              ) : null}
+              {item.priceKobo > 0 ? (
+                <span className="w-24 text-right text-sm font-semibold tabular-nums text-[#0a0a0a]">
+                  {formatPrice(item.priceKobo)}
+                </span>
+              ) : null}
+              <DeleteBtn id={item.id} noun={noun} />
+            </div>
+
+            <div className="sm:hidden">
+              <DeleteBtn id={item.id} noun={noun} />
+            </div>
           </div>
-          {item.durationMinutes > 0 && (
-            <span className="text-sm text-gray-500 shrink-0">{item.durationMinutes} min</span>
-          )}
-          {item.priceKobo > 0 && (
-            <span className="text-sm font-semibold text-gray-800 shrink-0 w-24 text-right">{formatPrice(item.priceKobo)}</span>
-          )}
-          <DeleteBtn id={item.id} noun={noun} />
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   )
 }

@@ -33,22 +33,6 @@ export async function ServicesPanel() {
   return (
     <div className="space-y-4">
       <section className="rounded-[20px] bg-white p-5 sm:p-6">
-        <h2 className="text-base font-semibold text-[#0a0a0a]">Packages</h2>
-        <p className="mt-1 text-sm leading-6 text-[#4a4e57]">{examples.packagesHelp}</p>
-        <div className="mt-5">
-          <ItemList
-            items={packages}
-            noun="package"
-            emptyLabel="No packages yet."
-            emptyHint="Add one below so customers have a booking type to pick."
-          />
-        </div>
-        <div className="mt-4">
-          <AddItemForm serviceType="package" placeholder={examples.packagePlaceholder} />
-        </div>
-      </section>
-
-      <section className="rounded-[20px] bg-white p-5 sm:p-6">
         <h2 className="text-base font-semibold text-[#0a0a0a]">Services</h2>
         <p className="mt-1 text-sm leading-6 text-[#4a4e57]">{examples.servicesHelp}</p>
         <div className="mt-5">
@@ -61,6 +45,22 @@ export async function ServicesPanel() {
         </div>
         <div className="mt-4">
           <AddItemForm serviceType="service" placeholder={examples.servicePlaceholder} />
+        </div>
+      </section>
+
+      <section className="rounded-[20px] bg-white p-5 sm:p-6">
+        <h2 className="text-base font-semibold text-[#0a0a0a]">Packages</h2>
+        <p className="mt-1 text-sm leading-6 text-[#4a4e57]">{examples.packagesHelp}</p>
+        <div className="mt-5">
+          <ItemList
+            items={packages}
+            noun="package"
+            emptyLabel="No packages yet."
+            emptyHint="Add one below so customers have a booking type to pick."
+          />
+        </div>
+        <div className="mt-4">
+          <AddItemForm serviceType="package" placeholder={examples.packagePlaceholder} />
         </div>
       </section>
     </div>

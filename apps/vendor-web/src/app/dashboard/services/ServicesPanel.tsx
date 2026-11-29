@@ -1,8 +1,8 @@
+import Link from 'next/link'
 import { apiFetch } from '@/lib/api'
 import { requireToken } from '@/lib/session'
 import { serviceExamples, type VendorProfile } from '@/lib/categories'
 import { ItemList } from './ItemList'
-import { AddItemForm } from './AddItemForm'
 
 export interface ServiceItem {
   id: string
@@ -12,6 +12,20 @@ export interface ServiceItem {
   priceKobo: number
   paymentMode: string
   depositPercent: number | null
+}
+
+function AddLink({ type, label }: { type: 'service' | 'package'; label: string }) {
+  return (
+    <Link
+      href={`/dashboard/services/new?type=${type}`}
+      className="flex items-center gap-2 text-sm font-medium text-[#1e3a8a]"
+    >
+      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#1e3a8a] text-sm font-bold leading-none text-white">
+        +
+      </span>
+      {label}
+    </Link>
+  )
 }
 
 export async function ServicesPanel() {
@@ -44,7 +58,7 @@ export async function ServicesPanel() {
           />
         </div>
         <div className="mt-4">
-          <AddItemForm serviceType="service" placeholder={examples.servicePlaceholder} />
+          <AddLink type="service" label="Add service" />
         </div>
       </section>
 
@@ -56,11 +70,11 @@ export async function ServicesPanel() {
             items={packages}
             noun="package"
             emptyLabel="No packages yet."
-            emptyHint="Add one below so customers have a booking type to pick."
+            emptyHint="Add one so customers have a booking type to pick."
           />
         </div>
         <div className="mt-4">
-          <AddItemForm serviceType="package" placeholder={examples.packagePlaceholder} />
+          <AddLink type="package" label="Add package" />
         </div>
       </section>
     </div>

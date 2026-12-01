@@ -30,7 +30,7 @@ const FAQS = [
   },
   {
     q: 'What does it cost?',
-    a: 'Starter is ₦15,000 a month for one person, Professional is ₦25,000 and Premium is ₦40,000. Each extra login is a seat, and annual billing saves 15%.',
+    a: 'Veno Solo is ₦5,000 a month, Veno Team is ₦10,000 and Veno Business is ₦20,000. Pay every 6 months and save 8%, or yearly and get 2 months free. Founding vendors get Team free for 60 days, then 25% off any plan for 12 months. Customers pay a 3% service fee per booking — there is no commission on your bookings.',
   },
 ]
 

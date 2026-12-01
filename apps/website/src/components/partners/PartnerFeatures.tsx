@@ -40,7 +40,7 @@ const FEATURES = [
   {
     title: 'Staff and roles',
     body: 'A login for owner, manager, people who take appointments, and front desk. Each person only sees what their job needs.',
-    plan: 'Professional',
+    plan: 'Team',
     Icon: Users,
     tint: 'bg-[#e0f2fe]',
     icon: 'bg-white text-[#0369a1]',
@@ -49,7 +49,7 @@ const FEATURES = [
   {
     title: 'Reports',
     body: 'Bookings, no-shows and takings for the week and the month, ready when you need the numbers.',
-    plan: 'Premium',
+    plan: 'Business',
     Icon: BarChart3,
     tint: 'bg-[#fef9c3]',
     icon: 'bg-white text-[#a16207]',

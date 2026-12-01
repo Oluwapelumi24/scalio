@@ -27,7 +27,7 @@ const FAQS = [
   },
   {
     q: 'What does it cost to list my business?',
-    a: 'Plans start at ₦15,000 a month for one person. Teams pay per seat, and annual billing saves 15%. The full list is on the partners page.',
+    a: 'Plans start at ₦5,000 a month for Solo. Team is ₦10,000 and Business is ₦20,000. Longer billing saves more — the full list is on the partners page.',
   },
 ]
 
@@ -50,7 +50,7 @@ const PRELAUNCH_FAQS = [
   },
   {
     q: 'I run a business. Can I join?',
-    a: 'Yes. Choose “I’m a partner” on the waitlist. We will email you when registration opens. Plans start at ₦15,000 a month for one person.',
+    a: 'Yes. Choose “I’m a partner” on the waitlist. We will email you when registration opens. Plans start at ₦5,000 a month for Solo.',
   },
 ]
 

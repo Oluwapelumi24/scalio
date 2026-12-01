@@ -11,6 +11,7 @@ import { SetupSteps } from '@/components/partners/SetupSteps'
 import { FeatureTour } from '@/components/partners/FeatureTour'
 import { PartnerFaq } from '@/components/partners/PartnerFaq'
 import { PartnerFeatures } from '@/components/partners/PartnerFeatures'
+import { PricingPlans } from '@/components/partners/PricingPlans'
 
 export const metadata: Metadata = {
   title: 'Veno for partners — Run your bookings in Lagos',
@@ -142,6 +143,8 @@ export default function PartnersPage() {
             </div>
           </div>
         </section>
+
+        <PricingPlans />
 
         <section id="partner-faq" className="scroll-mt-20 py-24">
           <div className="mx-auto max-w-3xl px-6">
